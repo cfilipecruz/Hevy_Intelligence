@@ -1,0 +1,6 @@
+CREATE TABLE sources(id TEXT PRIMARY KEY, imported TEXT NOT NULL);
+CREATE TABLE workouts(id TEXT PRIMARY KEY, source TEXT NOT NULL REFERENCES sources ON DELETE CASCADE);
+CREATE TABLE exercises(id INTEGER PRIMARY KEY, workout TEXT NOT NULL REFERENCES workouts ON DELETE CASCADE, name TEXT NOT NULL, UNIQUE(workout,name));
+CREATE INDEX by_name ON exercises(name);
+CREATE TABLE sets(exercise INTEGER REFERENCES exercises ON DELETE CASCADE, ordinal INTEGER NOT NULL, kind TEXT NOT NULL, kg REAL CHECK(kg>=0), reps INTEGER CHECK(reps>=0), PRIMARY KEY(exercise,ordinal));
+PRAGMA user_version=1;
